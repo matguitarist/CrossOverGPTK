@@ -72,7 +72,7 @@ struct CrossOverGPTKApp: App {
                     .keyboardShortcut("z", modifiers: [.command, .option])
                     .disabled(!model.canRestore || model.isBusy)
                 Divider()
-                Button("Refresh") { Task { await model.refresh() } }
+                Button("Refresh") { Task { await model.refresh(askNow: true) } }
                     .keyboardShortcut("r")
                     .disabled(model.isBusy)
             }

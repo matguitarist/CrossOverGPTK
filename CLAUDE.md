@@ -23,6 +23,8 @@ Shared rules for how every project is laid out and named:
 - Nothing is imported or installed without Apple's own signature (`anchor apple`): versions are picked up from Downloads on their own.
 - A copy gets its version's name only once it's complete, so an interrupted one never counts.
 - Auto-update never installs something older than what CrossOver has, never quits CrossOver, and leaves CrossOver's own version alone once restored.
+- Every framework and dylib in Apple's `external` folder is checked and copied, not only the two known ones. When importing learns more, raise `GPTKState.currentImporter` so older copies are completed.
+- `Releases.swift` takes only a version number from mac-emu.net (schema.org `softwareVersion`), once a day, and the site being down or wrong changes nothing else. Never download a file from there.
 - Apple's license is accepted by the person, once, never by the app.
 - A refused permission is always said, with the button that fixes it. EPERM inside CrossOver means App Management.
 - The library is `~/Games/D3DMetal`: one folder per version, `Originals/` for CrossOver's own copies, `state.json`. The script's `.original`, `.seen` and `.mode` are only read.

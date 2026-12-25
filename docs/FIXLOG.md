@@ -12,3 +12,9 @@
 - **Cause:** two URLs of the same folder compared as different, one ending with a slash. The guard returned in silence.
 - **Fix:** compare paths. Test: `aRemovedVersionStaysAway`.
 - **Rule:** compare folders by path, never by URL.
+
+## 2026-12-25 4.0 beta 4 was imported without CrossArchitecture.framework
+
+- **Cause:** the copy took two parts by name, and beta 4 added a third, for Arm.
+- **Fix:** every framework and library in the folder is checked and copied; older copies are completed from the image. Tests: `everyPartIsCopied`, `anIncompleteOlderImportIsCompleted`.
+- **Rule:** copy what Apple ships, not a list of what it shipped before.

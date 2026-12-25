@@ -53,6 +53,12 @@ extension SelfTest {
         check("an image with no GPTK explains itself", model.problem?.contains("Other.dmg") == true)
         model.problem = nil
 
+        try sample.announce("4.0 beta 5")
+        await model.refresh(askNow: true)
+        check("a version only Apple has is announced", model.status.toDownload?.title == "4.0 beta 5")
+        await model.setAsksForReleases(false)
+        check("the check for new versions can be turned off", model.status.toDownload == nil && !model.status.asksForReleases)
+
         await model.setAuto(true)
         check("the pretend app never registers its agent", AutoUpdate.status == .off && model.auto == .on)
         let version = first.version

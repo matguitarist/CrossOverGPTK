@@ -40,6 +40,7 @@ public struct GPTKSample: Sendable {
         config.volumes = volumes
         config.images = PretendImages()
         config.signature = PretendImages.signature
+        config.releases = GPTKReleases { [root] in try Data(contentsOf: root.appending(path: "release.html")) }
         config.isCrossOverRunning = { [running] in running.isOn }
         config.discard = { try FileManager.default.removeItem(at: $0) }
         return config
@@ -56,6 +57,17 @@ public struct GPTKSample: Sendable {
 
     public func addToLibrary(_ version: String) throws {
         try Self.writePayload(version, to: library.appending(path: version))
+    }
+
+    /// What the pretend site says is the newest version.
+    public func announce(_ title: String) throws {
+        let page = """
+            <html><script type="application/ld+json">{"@type":"WebSite","name":"Sample"}</script>
+            <script type="application/ld+json">
+            {"@type":"SoftwareApplication","name":"Game Porting Toolkit","softwareVersion":"\(title)"}
+            </script></html>
+            """
+        try Data(page.utf8).write(to: root.appending(path: "release.html"))
     }
 
     /// A pretend disk image. What's in it is one word: a version, "broken" or "empty"; "license" before it asks for one.
@@ -113,6 +125,11 @@ struct PretendImages: DiskImageOpening {
         } else if what != "empty" {
             try GPTKSample.writePayload(what, to: folder.appending(path: "redist/lib/external"),
                                         maker: words.contains("tampered") ? "tampered" : "Apple")
+            // A part Apple added later.
+            if let extra = words.first(where: { $0.hasSuffix(".dylib") }) {
+                try Data((words.contains("fake") ? "tampered" : "extra").utf8)
+                    .write(to: folder.appending(path: "redist/lib/external/\(extra)"))
+            }
         }
         return folder
     }

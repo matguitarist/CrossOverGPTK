@@ -24,6 +24,11 @@ public struct GPTKVersion: Hashable, Comparable, Sendable, Codable, CustomString
         self.numbers = numbers
     }
 
+    /// From words for people: "4.0 beta 3", "4.0".
+    public init?(title: String) {
+        self.init(title.lowercased().replacing(/\s*beta\s*/, with: "b"))
+    }
+
     /// "4.0 beta 3", for people.
     public var title: String {
         guard let beta, let base = text.lowercased().split(separator: "b").first else { return text }

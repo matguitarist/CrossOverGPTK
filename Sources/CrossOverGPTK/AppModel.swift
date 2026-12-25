@@ -32,7 +32,7 @@ final class AppModel {
     /// Both logs, read again as the app and the agent write them.
     @ObservationIgnored let logViewer: LogViewerModel
 
-    static let applesPage = URL(string: "https://developer.apple.com/download/all/?q=Game%20Porting%20Toolkit")!
+    static let applesPage = URL(string: "https://developer.apple.com/download/all/?q=Evaluation%20environment%20for%20Windows%20games")!
 
     init() {
         log = LogStore(fileURL: Store.logURL(auto: false))
@@ -54,11 +54,12 @@ final class AppModel {
 
     // MARK: Looking
 
-    func refresh() async {
+    /// `askNow`: the person asked, so the site is asked again too.
+    func refresh(askNow: Bool = false) async {
         guard work == nil else { return }
         work = .looking
         defer { work = nil }
-        do { scan = try await manager.refresh() } catch { problem = error.localizedDescription }
+        do { scan = try await manager.refresh(askNow: askNow) } catch { problem = error.localizedDescription }
         await reload()
         hasLoaded = true
     }
@@ -170,6 +171,12 @@ final class AppModel {
         await reload()
         // macOS can say no at first and wait for the person's OK in Login Items.
         if on, auto == .off { auto = .needsApproval }
+    }
+
+    func setAsksForReleases(_ on: Bool) async {
+        do { try await manager.setAsksForReleases(on) } catch { problem = error.localizedDescription }
+        await reload()
+        if on { await refresh(askNow: true) }
     }
 
     // MARK: Opening things

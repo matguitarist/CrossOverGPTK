@@ -53,7 +53,7 @@ struct ContentView: View {
                 .disabled(model.isBusy)
         }
         ToolbarItem {
-            Button("Refresh", systemImage: "arrow.clockwise") { Task { await model.refresh() } }
+            Button("Refresh", systemImage: "arrow.clockwise") { Task { await model.refresh(askNow: true) } }
                 .help("Look for new versions again (Command-R)")
                 .disabled(model.isBusy)
         }
@@ -115,6 +115,9 @@ private struct StatusHeader: View {
         }
         if status.update != nil { return String(localized: "CrossOver \(crossOver) uses version \(installed.title) now.") }
         if status.builds.isEmpty { return String(localized: "Download the “Evaluation environment for Windows games” from Apple to get a newer one.") }
+        if status.asksForReleases, status.latestRelease == installed {
+            return String(localized: "CrossOver \(crossOver) has Apple’s newest version.")
+        }
         return String(localized: "CrossOver \(crossOver) has the newest version you’ve downloaded.")
     }
 
@@ -140,6 +143,11 @@ private struct Notices: View {
         if !model.scan.waitingForLicence.isEmpty {
             notice("A new GPTK is in Downloads", "Accept Apple’s license once to import it.",
                    symbol: "doc.text", button: "Import…") { model.askLicence = model.scan.waitingForLicence }
+        }
+        if let version = model.status.toDownload, model.status.hasCrossOver {
+            notice("GPTK \(version.title) is out",
+                   "Download the “Evaluation environment for Windows games” from Apple. This app finds it in Downloads.",
+                   symbol: "sparkles", button: "Get It from Apple") { model.openApplesPage() }
         }
         if model.scan.downloadsBlocked {
             notice("macOS is blocking the Downloads folder",
@@ -200,6 +208,10 @@ private struct VersionRow: View {
         }
         .contextMenu {
             Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([build.folder]) }
+            if model.isInstalled(build) {
+                Button("Install Again") { Task { await model.install(build) } }
+                    .disabled(model.isBusy)
+            }
             if !build.isOriginal {
                 Button("Move to Trash") { Task { await model.remove(build) } }
                     .disabled(model.isBusy)

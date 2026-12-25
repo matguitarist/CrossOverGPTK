@@ -1,4 +1,5 @@
 import AppShellUpdates
+import GPTKKit
 import SwiftUI
 
 /// The Settings window (Command-Comma): one tab per topic, each a grouped Form that sizes to its content.
@@ -62,6 +63,10 @@ struct GeneralSettings: View {
         @Bindable var model = model
         Section("Language") { LanguagePicker(selection: $model.language) }
         Section("Versions") {
+            Toggle(isOn: Binding(get: { model.status.asksForReleases }, set: { on in Task { await model.setAsksForReleases(on) } })) {
+                Text("Check for new GPTK versions")
+                Text("Asks \(GPTKReleases.site) once a day which version is the newest. Downloads always come from Apple.")
+            }
             LabeledContent {
                 Button("Show in Finder") { model.showLibrary() }
             } label: {

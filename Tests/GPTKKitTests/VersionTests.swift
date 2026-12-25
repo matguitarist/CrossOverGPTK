@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import GPTKKit
 
@@ -13,6 +14,14 @@ import Testing
         #expect(GPTKVersion("3") == GPTKVersion("3.0"))
         #expect(GPTKVersion("4.0") != GPTKVersion("4.0b1"))
         for bad in ["", "?", "b3", "4.0b", "4..0", "Originals", ".DS_Store", "4.0 copy"] { #expect(GPTKVersion(bad) == nil, "\(bad)") }
+    }
+
+    @Test func readsTheSitesWords() {
+        #expect(GPTKVersion(title: "4.0 beta 4") == GPTKVersion("4.0b4"))
+        #expect(GPTKVersion(title: "4.0 Beta 10") == GPTKVersion("4.0b10"))
+        #expect(GPTKVersion(title: "3.0") == GPTKVersion("3.0"))
+        #expect(GPTKVersion(title: "Unknown") == nil)
+        #expect(GPTKReleases.version(in: Data("<html>4.0 beta 4</html>".utf8)) == nil)
     }
 
     @Test func recognizesApplesImages() {

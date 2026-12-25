@@ -79,6 +79,9 @@ enum AutoUpdate {
         case .needsLicence:
             Notice(key: "license", title: String(localized: "A new GPTK is in Downloads"),
                    body: String(localized: "Open CrossOver GPTK to accept Apple’s license and import it."))
+        case .newRelease(let version):
+            Notice(key: "release \(version)", title: String(localized: "GPTK \(version.title) is out"),
+                   body: String(localized: "Open CrossOver GPTK to get it from Apple."))
         case .downloadsBlocked:
             Notice(key: "downloads", title: String(localized: "CrossOver GPTK can’t look in Downloads"),
                    body: String(localized: "Open CrossOver GPTK to allow it."))

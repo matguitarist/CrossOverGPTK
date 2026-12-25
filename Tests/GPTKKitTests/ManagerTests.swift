@@ -204,6 +204,71 @@ import Testing
         #expect(await manager.status().installed == version("4.0b4"))
     }
 
+    /// 4.0 beta 4 brought CrossArchitecture.framework next to the two known parts.
+    @Test func everyPartIsCopied() async throws {
+        try sample.addImage("4.0b4 libnew.dylib", name: "Evaluation environment for Windows games.dmg")
+        #expect(await manager.runAuto() == .installed(version("4.0b4"), replacing: version("3.0")))
+        #expect(FileManager.default.fileExists(atPath: sample.crossOver.payload.appending(path: "libnew.dylib").path))
+        try await manager.restoreOriginal()
+        #expect(!FileManager.default.fileExists(atPath: sample.crossOver.payload.appending(path: "libnew.dylib").path))
+    }
+
+    @Test func aNewPartMustBeApplesToo() async throws {
+        try sample.addImage("4.0b4 libnew.dylib fake", name: "Evaluation environment for Windows games.dmg")
+        #expect(try await manager.refresh().problems.count == 1)
+        #expect(await manager.status().builds.isEmpty)
+    }
+
+    @Test func anIncompleteOlderImportIsCompleted() async throws {
+        try sample.addImage("4.0b4 libnew.dylib", name: "Evaluation environment for Windows games.dmg")
+        _ = try await manager.refresh()
+        let part = sample.library.appending(path: "4.0b4/libnew.dylib")
+        try FileManager.default.removeItem(at: part)
+        // As the first importer left it: marked as done, with no importer number.
+        let file = sample.library.appending(path: "state.json")
+        var json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+        json["importer"] = nil
+        try JSONSerialization.data(withJSONObject: json).write(to: file)
+        #expect(try await manager.refresh().imported.isEmpty)
+        #expect(FileManager.default.fileExists(atPath: part.path))
+    }
+
+    @Test func tellsAboutAVersionToDownload() async throws {
+        try sample.addToLibrary("4.0b4")
+        try sample.announce("4.0 beta 5")
+        #expect(await manager.runAuto() == .installed(version("4.0b4"), replacing: version("3.0")))
+        #expect(await manager.status().toDownload == version("4.0b5"))
+        #expect(await manager.runAuto() == .newRelease(version("4.0b5")))
+        try sample.addImage("4.0b5", name: "Evaluation environment for Windows games.dmg")
+        #expect(await manager.runAuto() == .installed(version("4.0b5"), replacing: version("4.0b4")))
+        #expect(await manager.status().toDownload == nil)
+    }
+
+    @Test func asksOnceADayAndOnlyWhenWanted() async throws {
+        try sample.announce("4.0 beta 4")
+        _ = try await manager.refresh()
+        try sample.announce("4.0 beta 5")
+        _ = try await manager.refresh()
+        #expect(await manager.status().latestRelease == version("4.0b4"))
+        _ = try await manager.refresh(askNow: true)
+        #expect(await manager.status().latestRelease == version("4.0b5"))
+        try await manager.setAsksForReleases(false)
+        try sample.announce("4.0 beta 6")
+        _ = try await manager.refresh(askNow: true)
+        #expect(await manager.status().latestRelease == version("4.0b5"))
+        #expect(await manager.status().toDownload == nil)
+    }
+
+    /// The site being down, or changing, is never a problem for the rest.
+    @Test func aSiteThatSaysNothingChangesNothing() async throws {
+        try sample.addToLibrary("4.0b4")
+        #expect(await manager.runAuto() == .installed(version("4.0b4"), replacing: version("3.0")))
+        try sample.announce("soon")
+        _ = try await manager.refresh(askNow: true)
+        #expect(await manager.status().latestRelease == nil)
+        #expect(await manager.runAuto() == .nothing)
+    }
+
     @Test func aRemovedVersionStaysAway() async throws {
         try sample.addImage("4.0b4", name: "Evaluation environment for Windows games.dmg")
         _ = try await manager.refresh()

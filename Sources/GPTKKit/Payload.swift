@@ -22,7 +22,8 @@ public struct SignatureCheck: Sendable {
     public static let none = SignatureCheck { _ in true }
 }
 
-/// The two things the swap is about: D3DMetal.framework and libd3dshared.dylib, side by side in one folder.
+/// The folder the swap is about: D3DMetal.framework, libd3dshared.dylib, and whatever Apple adds next to them
+/// (4.0 beta 4 brought CrossArchitecture.framework, for Arm).
 enum Payload {
     static let framework = "D3DMetal.framework"
     static let library = "libd3dshared.dylib"
@@ -46,20 +47,27 @@ enum Payload {
         return version(in: folder)
     }
 
-    /// The version, once the files are complete and signed as they should be.
-    static func validate(_ folder: URL, name: String, signature: SignatureCheck) throws -> GPTKVersion {
+    /// Every framework and library in the folder. Anything else there isn't code CrossOver loads.
+    static func parts(in folder: URL) -> Set<String> {
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
+        return Set(names.filter { !$0.hasPrefix(".") && ($0.hasSuffix(".framework") || $0.hasSuffix(".dylib")) })
+    }
+
+    /// The version, once the files are complete and signed as they should be. In CrossOver's own copy only the
+    /// two known parts must be Apple's: CodeWeavers could add one of its own.
+    static func validate(_ folder: URL, name: String, signature: SignatureCheck, isOriginal: Bool = false) throws -> GPTKVersion {
         guard let version = quickCheck(folder) else { throw GPTKError.incomplete(name) }
-        guard signature.isValid(folder.appending(path: framework)), signature.isValid(folder.appending(path: library)) else {
-            throw GPTKError.notFromApple(name)
+        for part in isOriginal ? [framework, library] : parts(in: folder) {
+            guard signature.isValid(folder.appending(path: part)) else { throw GPTKError.notFromApple(name) }
         }
         return version
     }
 
-    /// Copies only the two parts of the swap, without the quarantine mark of a download.
+    /// Copies every part, without the quarantine mark of a download.
     static func copy(from source: URL, to target: URL) throws {
         let files = FileManager.default
         try files.createDirectory(at: target, withIntermediateDirectories: true)
-        for name in [framework, library] {
+        for name in parts(in: source) {
             try files.copyItem(at: source.appending(path: name), to: target.appending(path: name))
         }
         removeQuarantine(target)

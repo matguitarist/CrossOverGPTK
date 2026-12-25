@@ -13,6 +13,8 @@ public struct GPTKConfiguration: Sendable {
     public var volumes: URL
     public var images: any DiskImageOpening
     public var signature: SignatureCheck
+    /// Asked once a day for the newest version's number.
+    public var releases: GPTKReleases
     public var isCrossOverRunning: @Sendable () async -> Bool
     /// Moves a version nobody wants anymore out of the library.
     public var discard: @Sendable (URL) throws -> Void
@@ -26,6 +28,7 @@ public struct GPTKConfiguration: Sendable {
         volumes = URL(filePath: "/Volumes")
         images = SystemDiskImages()
         signature = .apple
+        releases = .macEmu
         isCrossOverRunning = { await crossOver.isRunning() }
         discard = { try FileManager.default.trashItem(at: $0, resultingItemURL: nil) }
         self.log = log
@@ -56,8 +59,18 @@ public struct GPTKStatus: Sendable, Equatable {
     public var builds: [GPTKBuild] = []
     /// What auto-update keeps in place.
     public var target = GPTKTarget.newest
+    /// The newest version Apple has, when the site could be asked.
+    public var latestRelease: GPTKVersion?
+    public var asksForReleases = true
 
     public init() {}
+
+    /// A version Apple has that is newer than everything here: the person has to download it.
+    public var toDownload: GPTKVersion? {
+        guard asksForReleases, let latestRelease else { return nil }
+        let have = (builds.map(\.version) + [installed].compactMap(\.self)).max()
+        return have.map { latestRelease > $0 } ?? true ? latestRelease : nil
+    }
 
     /// The newest build, when it is newer than what CrossOver has.
     public var update: GPTKBuild? {
@@ -87,6 +100,8 @@ public enum GPTKAutoResult: Sendable, Equatable {
     case waitingForCrossOver(GPTKVersion)
     case needsAppManagement(GPTKVersion)
     case needsLicence
+    /// Apple has a newer version, to download by hand.
+    case newRelease(GPTKVersion)
     case downloadsBlocked
     case failed(String)
 }
@@ -118,18 +133,54 @@ public actor GPTKManager {
         status.usesOriginal = state.usesOriginal
         status.builds = builds(state)
         status.target = state.target
+        status.latestRelease = state.announced
+        status.asksForReleases = state.asksForReleases
         return status
     }
 
     /// Notices a CrossOver update, then imports the new versions it finds. Changes only the library.
-    public func refresh() async throws -> GPTKScan {
+    /// Asks for the newest version's number once a day, or now with `askNow`.
+    public func refresh(askNow: Bool = false) async throws -> GPTKScan {
+        // Before the lock: a slow site must not hold up anything.
+        let answer = await askForRelease(now: askNow)
         let lock = try await takeLock()
         defer { lock.release() }
         var state = GPTKState.load(from: library)
+        if let answer {
+            if let version = answer.version { state.announced = version }
+            state.askAgain = answer.askAgain
+            try state.save(to: library)
+        }
         do { try sync(&state) } catch {
             config.log(.warning, "Couldn't keep a copy of CrossOver's D3DMetal: \(error.localizedDescription)")
         }
         return try await scan(&state)
+    }
+
+    private func askForRelease(now: Bool) async -> (version: GPTKVersion?, askAgain: Date)? {
+        let state = GPTKState.load(from: library)
+        guard state.asksForReleases, now || (state.askAgain ?? .distantPast) <= .now else { return nil }
+        do {
+            guard let version = GPTKReleases.version(in: try await config.releases.page()) else {
+                config.log(.warning, "\(GPTKReleases.site) didn't say which GPTK is the newest")
+                return (nil, .now + 86_400)
+            }
+            if version != state.announced { config.log(.info, "The newest GPTK is \(version), says \(GPTKReleases.site)") }
+            return (version, .now + 86_400)
+        } catch {
+            // Offline, most likely.
+            config.log(.warning, "Couldn't ask \(GPTKReleases.site) for the newest GPTK: \(error.localizedDescription)")
+            return (nil, .now + 3 * 3600)
+        }
+    }
+
+    public func setAsksForReleases(_ on: Bool) async throws {
+        let lock = try await takeLock()
+        defer { lock.release() }
+        var state = GPTKState.load(from: library)
+        state.asksForReleases = on
+        state.askAgain = nil
+        try state.save(to: library)
     }
 
     private func builds(_ state: GPTKState) -> [GPTKBuild] {
@@ -172,8 +223,8 @@ public actor GPTKManager {
             let folder = "Originals/\(name)"
             let target = library.appending(path: folder)
             // A half-finished CrossOver update doesn't pass this, and is looked at again next time.
-            _ = try Payload.validate(crossOver.payload, name: "CrossOver", signature: config.signature)
-            try keep(crossOver.payload, at: target)
+            _ = try Payload.validate(crossOver.payload, name: "CrossOver", signature: config.signature, isOriginal: true)
+            try keep(crossOver.payload, at: target, isOriginal: true)
             let previous = state.original?.folder
             state.original = .init(version: current, folder: folder, crossOver: version)
             state.usesOriginal = true
@@ -196,6 +247,11 @@ public actor GPTKManager {
     // MARK: Importing
 
     private func scan(_ state: inout GPTKState) async throws -> GPTKScan {
+        if state.importer < GPTKState.currentImporter {
+            state.images = [:]
+            state.importer = GPTKState.currentImporter
+            try state.save(to: library)
+        }
         var result = GPTKScan()
         var images: [URL] = []
         do {
@@ -305,22 +361,25 @@ public actor GPTKManager {
     private func add(_ payload: URL, name: String) throws -> (version: GPTKVersion, isNew: Bool) {
         let version = try Payload.validate(payload, name: name, signature: config.signature)
         let target = library.appending(path: version.text)
-        if (try? Payload.validate(target, name: name, signature: config.signature)) == version { return (version, false) }
+        let isNew = (try? Payload.validate(target, name: name, signature: config.signature)) != version
+        let missing = Payload.parts(in: payload).subtracting(Payload.parts(in: target))
+        if !isNew, missing.isEmpty { return (version, false) }
         try keep(payload, at: target)
-        config.log(.info, "Imported GPTK \(version) from \(name)")
-        return (version, true)
+        config.log(.info, isNew ? "Imported GPTK \(version) from \(name)"
+            : "Completed GPTK \(version) from \(name): \(missing.sorted().joined(separator: ", "))")
+        return (version, isNew)
     }
 
     /// Copies beside the target, checks the copy, and only then gives it its name: an interrupted copy
     /// never looks like a version.
-    private func keep(_ payload: URL, at target: URL) throws {
+    private func keep(_ payload: URL, at target: URL, isOriginal: Bool = false) throws {
         let parent = target.deletingLastPathComponent()
         try files.createDirectory(at: parent, withIntermediateDirectories: true)
         removeLeftovers(in: parent, prefix: Self.importPrefix)
         let staging = parent.appending(path: Self.importPrefix + UUID().uuidString)
         defer { try? files.removeItem(at: staging) }
         try Payload.copy(from: payload, to: staging)
-        _ = try Payload.validate(staging, name: target.lastPathComponent, signature: config.signature)
+        _ = try Payload.validate(staging, name: target.lastPathComponent, signature: config.signature, isOriginal: isOriginal)
         if files.fileExists(atPath: target.path) { try files.removeItem(at: target) }
         try files.moveItem(at: staging, to: target)
     }
@@ -359,7 +418,7 @@ public actor GPTKManager {
     private func swap(to build: GPTKBuild, target: GPTKTarget, state: inout GPTKState) async throws {
         guard crossOver.isInstalled else { throw GPTKError.crossOverMissing }
         if await config.isCrossOverRunning() { throw GPTKError.crossOverRunning }
-        let version = try Payload.validate(build.folder, name: build.version.text, signature: config.signature)
+        let version = try Payload.validate(build.folder, name: build.version.text, signature: config.signature, isOriginal: build.isOriginal)
         let payload = crossOver.payload
         let parent = payload.deletingLastPathComponent()
         removeLeftovers(in: parent, prefix: Self.stagingPrefix)
@@ -367,7 +426,7 @@ public actor GPTKManager {
         let before = crossOver.installed
         do {
             try Payload.copy(from: build.folder, to: staging)
-            _ = try Payload.validate(staging, name: version.text, signature: config.signature)
+            _ = try Payload.validate(staging, name: version.text, signature: config.signature, isOriginal: build.isOriginal)
             // Copying took a moment: a game started meanwhile would lose its files.
             if await config.isCrossOverRunning() { throw GPTKError.crossOverRunning }
             state.pending = version
@@ -409,6 +468,7 @@ public actor GPTKManager {
             let status = status()
             guard let wanted = Self.wanted(status) else {
                 if !scan.waitingForLicence.isEmpty { return .needsLicence }
+                if let version = status.toDownload { return .newRelease(version) }
                 return scan.downloadsBlocked ? .downloadsBlocked : .nothing
             }
             do {

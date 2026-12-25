@@ -24,6 +24,10 @@ enum Snapshot {
             if let newest = model.status.update { await model.install(newest) }
             await model.setAuto(true)
             await run.shoot("current", show: {}, hide: {})
+            await run.shoot("release", show: {
+                try? Store.sample?.announce("4.0 beta 5")
+                await model.refresh(askNow: true)
+            }, hide: {})
             await run.shootSettings(tabs: SettingsTab.allCases.map(\.rawValue), open: { openSettings() },
                                     select: { tab in if let tab = SettingsTab(rawValue: tab) { model.settingsTab = tab } })
             run.finish()
@@ -37,6 +41,7 @@ enum SeedData {
         guard TestRun.isSeeded(), let sample = Store.sample else { return }
         do {
             try sample.installCrossOver("26.3", build: "26.3.0.39832", d3dMetal: "3.0")
+            try sample.announce("4.0 beta 4")
             try sample.addToLibrary("4.0b2")
             try sample.addToLibrary("4.0b3")
             let manager = GPTKManager(sample.configuration())

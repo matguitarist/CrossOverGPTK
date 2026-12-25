@@ -54,6 +54,13 @@ struct GPTKState: Codable, Equatable {
     var pending: GPTKVersion?
     var images: [String: Image] = [:]
     var licenceAccepted = false
+    /// Raised when importing learns to copy more: the images are looked at again, to complete older copies.
+    var importer = GPTKState.currentImporter
+    static let currentImporter = 2
+    /// The newest version the site told about, and when to ask again.
+    var announced: GPTKVersion?
+    var askAgain: Date?
+    var asksForReleases = true
 
     init() {}
 
@@ -67,6 +74,10 @@ struct GPTKState: Codable, Equatable {
         pending = try c.decodeIfPresent(GPTKVersion.self, forKey: .pending)
         images = try c.decodeIfPresent([String: Image].self, forKey: .images) ?? [:]
         licenceAccepted = try c.decodeIfPresent(Bool.self, forKey: .licenceAccepted) ?? false
+        importer = try c.decodeIfPresent(Int.self, forKey: .importer) ?? 1
+        announced = try c.decodeIfPresent(GPTKVersion.self, forKey: .announced)
+        askAgain = try c.decodeIfPresent(Date.self, forKey: .askAgain)
+        asksForReleases = try c.decodeIfPresent(Bool.self, forKey: .asksForReleases) ?? true
     }
 
     static func load(from library: URL) -> GPTKState {
@@ -95,12 +106,12 @@ struct GPTKState: Codable, Equatable {
                 .trimmingCharacters(in: .whitespacesAndNewlines)
         }
         var state = GPTKState()
-        if let original = read(".original").flatMap(GPTKVersion.init),
+        if let original = read(".original").flatMap({ GPTKVersion($0) }),
            Payload.quickCheck(library.appending(path: original.text)) != nil {
             state.original = Original(version: original, folder: original.text)
         }
         // Without the original, what the script last saw says nothing: start from what CrossOver has now.
-        if state.original != nil { state.installed = read(".seen").flatMap(GPTKVersion.init) }
+        if state.original != nil { state.installed = read(".seen").flatMap { GPTKVersion($0) } }
         state.usesOriginal = state.original != nil && state.original?.version == state.installed
         if read(".mode") == "original" { state.target = .original }
         return state
