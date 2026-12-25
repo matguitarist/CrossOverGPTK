@@ -139,22 +139,25 @@ public actor GPTKManager {
     }
 
     /// Notices a CrossOver update, then imports the new versions it finds. Changes only the library.
-    /// Asks for the newest version's number once a day, or now with `askNow`.
-    public func refresh(askNow: Bool = false) async throws -> GPTKScan {
-        // Before the lock: a slow site must not hold up anything.
-        let answer = await askForRelease(now: askNow)
+    public func refresh() async throws -> GPTKScan {
         let lock = try await takeLock()
         defer { lock.release() }
         var state = GPTKState.load(from: library)
-        if let answer {
-            if let version = answer.version { state.announced = version }
-            state.askAgain = answer.askAgain
-            try state.save(to: library)
-        }
         do { try sync(&state) } catch {
             config.log(.warning, "Couldn't keep a copy of CrossOver's D3DMetal: \(error.localizedDescription)")
         }
         return try await scan(&state)
+    }
+
+    /// Asks for the newest version's number once a day, or `now`. On its own, never part of an import or an
+    /// install: a slow site must not hold up either. Nothing it does is worth an error.
+    public func checkRelease(now: Bool = false) async {
+        guard let answer = await askForRelease(now: now), let lock = try? await takeLock() else { return }
+        defer { lock.release() }
+        var state = GPTKState.load(from: library)
+        if let version = answer.version { state.announced = version }
+        state.askAgain = answer.askAgain
+        try? state.save(to: library)
     }
 
     private func askForRelease(now: Bool) async -> (version: GPTKVersion?, askAgain: Date)? {
@@ -170,7 +173,7 @@ public actor GPTKManager {
         } catch {
             // Offline, most likely.
             config.log(.warning, "Couldn't ask \(GPTKReleases.site) for the newest GPTK: \(error.localizedDescription)")
-            return (nil, .now + 3 * 3600)
+            return (nil, .now + 3600)
         }
     }
 
@@ -468,8 +471,9 @@ public actor GPTKManager {
             let status = status()
             guard let wanted = Self.wanted(status) else {
                 if !scan.waitingForLicence.isEmpty { return .needsLicence }
-                if let version = status.toDownload { return .newRelease(version) }
-                return scan.downloadsBlocked ? .downloadsBlocked : .nothing
+                if scan.downloadsBlocked { return .downloadsBlocked }
+                await checkRelease()
+                return self.status().toDownload.map { .newRelease($0) } ?? .nothing
             }
             do {
                 let lock = try await takeLock()

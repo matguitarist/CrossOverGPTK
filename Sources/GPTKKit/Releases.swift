@@ -12,7 +12,7 @@ public struct GPTKReleases: Sendable {
 
     public static let macEmu = GPTKReleases {
         var request = URLRequest(url: URL(string: "https://mac-emu.net/en/utilities/game-porting-toolkit")!, timeoutInterval: 20)
-        request.setValue("CrossOverGPTK", forHTTPHeaderField: "User-Agent")
+        request.setValue("GPTK-version-check/1.0", forHTTPHeaderField: "User-Agent")
         // No cookies and nothing kept on disk.
         let session = URLSession(configuration: .ephemeral)
         defer { session.finishTasksAndInvalidate() }

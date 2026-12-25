@@ -13,6 +13,12 @@
 - **Fix:** compare paths. Test: `aRemovedVersionStaysAway`.
 - **Rule:** compare folders by path, never by URL.
 
+## 2026-12-25 A silent site held up the import for 20 seconds
+
+- **Cause:** the version check ran before the import and was waited for. A firewall such as LuLu holds an app's connection until its alert is answered, which looks like a site that never answers.
+- **Fix:** `checkRelease` runs on its own, after everything else is usable.
+- **Rule:** nothing local waits for the network.
+
 ## 2026-12-25 4.0 beta 4 was imported without CrossArchitecture.framework
 
 - **Cause:** the copy took two parts by name, and beta 4 added a third, for Arm.

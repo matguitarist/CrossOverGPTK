@@ -58,10 +58,13 @@ final class AppModel {
     func refresh(askNow: Bool = false) async {
         guard work == nil else { return }
         work = .looking
-        defer { work = nil }
-        do { scan = try await manager.refresh(askNow: askNow) } catch { problem = error.localizedDescription }
+        do { scan = try await manager.refresh() } catch { problem = error.localizedDescription }
         await reload()
         hasLoaded = true
+        work = nil
+        // Last, with everything usable meanwhile: the site can take a while to answer.
+        await manager.checkRelease(now: askNow)
+        await reload()
     }
 
     private func reload() async {

@@ -237,8 +237,8 @@ import Testing
         try sample.addToLibrary("4.0b4")
         try sample.announce("4.0 beta 5")
         #expect(await manager.runAuto() == .installed(version("4.0b4"), replacing: version("3.0")))
-        #expect(await manager.status().toDownload == version("4.0b5"))
         #expect(await manager.runAuto() == .newRelease(version("4.0b5")))
+        #expect(await manager.status().toDownload == version("4.0b5"))
         try sample.addImage("4.0b5", name: "Evaluation environment for Windows games.dmg")
         #expect(await manager.runAuto() == .installed(version("4.0b5"), replacing: version("4.0b4")))
         #expect(await manager.status().toDownload == nil)
@@ -246,15 +246,15 @@ import Testing
 
     @Test func asksOnceADayAndOnlyWhenWanted() async throws {
         try sample.announce("4.0 beta 4")
-        _ = try await manager.refresh()
+        await manager.checkRelease()
         try sample.announce("4.0 beta 5")
-        _ = try await manager.refresh()
+        await manager.checkRelease()
         #expect(await manager.status().latestRelease == version("4.0b4"))
-        _ = try await manager.refresh(askNow: true)
+        await manager.checkRelease(now: true)
         #expect(await manager.status().latestRelease == version("4.0b5"))
         try await manager.setAsksForReleases(false)
         try sample.announce("4.0 beta 6")
-        _ = try await manager.refresh(askNow: true)
+        await manager.checkRelease(now: true)
         #expect(await manager.status().latestRelease == version("4.0b5"))
         #expect(await manager.status().toDownload == nil)
     }
@@ -264,7 +264,7 @@ import Testing
         try sample.addToLibrary("4.0b4")
         #expect(await manager.runAuto() == .installed(version("4.0b4"), replacing: version("3.0")))
         try sample.announce("soon")
-        _ = try await manager.refresh(askNow: true)
+        await manager.checkRelease(now: true)
         #expect(await manager.status().latestRelease == nil)
         #expect(await manager.runAuto() == .nothing)
     }
