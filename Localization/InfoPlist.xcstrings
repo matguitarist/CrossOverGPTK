@@ -1,0 +1,23 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSDownloadsFolderUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver GPTK looks in Downloads for new Game Porting Toolkit disk images from Apple."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver GPTK cherche dans Téléchargements les nouvelles images disque du Game Porting Toolkit d’Apple."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,936 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "A new GPTK is in Downloads": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un nouveau GPTK est dans Téléchargements"
+          }
+        }
+      }
+    },
+    "Accept Apple’s license once to import it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceptez une fois la licence d’Apple pour l’importer."
+          }
+        }
+      }
+    },
+    "Accept Apple’s license?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accepter la licence d’Apple ?"
+          }
+        }
+      }
+    },
+    "Accept and Import": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accepter et importer"
+          }
+        }
+      }
+    },
+    "Allow CrossOver GPTK in Login Items to turn this on.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez CrossOver GPTK dans Ouverture pour activer cette option."
+          }
+        }
+      }
+    },
+    "Another copy of this app is changing CrossOver. Try again in a moment.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une autre copie de cette app modifie CrossOver. Réessayez dans un instant."
+          }
+        }
+      }
+    },
+    "App": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
+          }
+        }
+      }
+    },
+    "Appearance": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apparence"
+          }
+        }
+      }
+    },
+    "Apple’s license for the Game Porting Toolkit hasn’t been accepted yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La licence d’Apple pour le Game Porting Toolkit n’a pas encore été acceptée."
+          }
+        }
+      }
+    },
+    "Auto-update": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mise à jour auto"
+          }
+        }
+      }
+    },
+    "Came with CrossOver": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fournie avec CrossOver"
+          }
+        }
+      }
+    },
+    "Came with CrossOver %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fournie avec CrossOver %@"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        }
+      }
+    },
+    "Choose Apple’s “Evaluation environment for Windows games” disk image.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez l’image disque « Evaluation environment for Windows games » d’Apple."
+          }
+        }
+      }
+    },
+    "CrossOver": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver"
+          }
+        }
+      }
+    },
+    "CrossOver %@ has the newest version you’ve downloaded.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver %@ a la version la plus récente que vous avez téléchargée."
+          }
+        }
+      }
+    },
+    "CrossOver %@ uses version %@ now.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver %1$@ utilise la version %2$@ en ce moment."
+          }
+        }
+      }
+    },
+    "CrossOver GPTK": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver GPTK"
+          }
+        }
+      }
+    },
+    "CrossOver GPTK can’t look in Downloads": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver GPTK ne peut pas lire Téléchargements"
+          }
+        }
+      }
+    },
+    "CrossOver isn’t in the Applications folder.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver n’est pas dans le dossier Applications."
+          }
+        }
+      }
+    },
+    "CrossOver isn’t installed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver n’est pas installé"
+          }
+        }
+      }
+    },
+    "CrossOver now uses GPTK %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver utilise maintenant GPTK %@"
+          }
+        }
+      }
+    },
+    "CrossOver or a game is open. Close it first.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver ou un jeu est ouvert. Fermez-le d’abord."
+          }
+        }
+      }
+    },
+    "CrossOver or a game is open. Save your game first.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver ou un jeu est ouvert. Sauvegardez d’abord votre partie."
+          }
+        }
+      }
+    },
+    "CrossOver or a game is still open. Close it, then try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver ou un jeu est encore ouvert. Fermez-le, puis réessayez."
+          }
+        }
+      }
+    },
+    "CrossOver uses GPTK %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver utilise GPTK %@"
+          }
+        }
+      }
+    },
+    "CrossOver uses its own D3DMetal %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CrossOver utilise son propre D3DMetal %@"
+          }
+        }
+      }
+    },
+    "D3DMetal is missing from CrossOver": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D3DMetal est absent de CrossOver"
+          }
+        }
+      }
+    },
+    "Download the “Evaluation environment for Windows games” from Apple to get a newer one.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargez « Evaluation environment for Windows games » chez Apple pour en obtenir une plus récente."
+          }
+        }
+      }
+    },
+    "Every version imported, installed or restored is written here, by the app and by auto-update.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque version importée, installée ou rétablie est notée ici, par l’app et par la mise à jour auto."
+          }
+        }
+      }
+    },
+    "From Apple’s Game Porting Toolkit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du Game Porting Toolkit d’Apple"
+          }
+        }
+      }
+    },
+    "GPTK %@ is ready to install": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPTK %@ est prêt à être installé"
+          }
+        }
+      }
+    },
+    "GPTK couldn’t be updated": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPTK n’a pas pu être mis à jour"
+          }
+        }
+      }
+    },
+    "Games that use DirectX 11 and 12 won’t start until a version is installed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les jeux DirectX 11 et 12 ne démarreront pas tant qu’une version n’est pas installée."
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Général"
+          }
+        }
+      }
+    },
+    "Get GPTK from Apple": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtenir GPTK chez Apple"
+          }
+        }
+      }
+    },
+    "Import": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer"
+          }
+        }
+      }
+    },
+    "Import Disk Image…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer une image disque…"
+          }
+        }
+      }
+    },
+    "Import a Game Porting Toolkit disk image (Command-O)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer une image disque du Game Porting Toolkit (Commande-O)"
+          }
+        }
+      }
+    },
+    "Importing…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importation…"
+          }
+        }
+      }
+    },
+    "Import…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer…"
+          }
+        }
+      }
+    },
+    "In use": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisée"
+          }
+        }
+      }
+    },
+    "Install": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer"
+          }
+        }
+      }
+    },
+    "Install %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer %@"
+          }
+        }
+      }
+    },
+    "Install Newest Version": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer la version la plus récente"
+          }
+        }
+      }
+    },
+    "Installing %@…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installation de %@…"
+          }
+        }
+      }
+    },
+    "Installs new versions from Downloads, and puts GPTK back after a CrossOver update. Waits until CrossOver is closed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installe les nouvelles versions trouvées dans Téléchargements et remet GPTK après une mise à jour de CrossOver. Attend que CrossOver soit fermé."
+          }
+        }
+      }
+    },
+    "It can’t read Downloads, so it never finds new versions. This app takes over its versions and settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il ne peut pas lire Téléchargements et ne trouve donc jamais les nouvelles versions. Cette app reprend ses versions et ses réglages."
+          }
+        }
+      }
+    },
+    "It replaced version %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il remplace la version %@."
+          }
+        }
+      }
+    },
+    "Keep GPTK in CrossOver": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder GPTK dans CrossOver"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langue"
+          }
+        }
+      }
+    },
+    "Log": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal"
+          }
+        }
+      }
+    },
+    "Look for new versions again (Command-R)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher de nouveau les nouvelles versions (Commande-R)"
+          }
+        }
+      }
+    },
+    "Looking at CrossOver…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification de CrossOver…"
+          }
+        }
+      }
+    },
+    "Move to Trash": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer dans la corbeille"
+          }
+        }
+      }
+    },
+    "Nothing Yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien pour l’instant"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Open Apple’s download page (Command-D)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir la page de téléchargement d’Apple (Commande-D)"
+          }
+        }
+      }
+    },
+    "Open CrossOver GPTK to accept Apple’s license and import it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez CrossOver GPTK pour accepter la licence d’Apple et l’importer."
+          }
+        }
+      }
+    },
+    "Open CrossOver GPTK to allow it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez CrossOver GPTK pour l’autoriser."
+          }
+        }
+      }
+    },
+    "Open Login Items": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Réglages"
+          }
+        }
+      }
+    },
+    "Paused while CrossOver uses its own version. Install a GPTK version to start again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pause tant que CrossOver utilise sa propre version. Installez une version de GPTK pour reprendre."
+          }
+        }
+      }
+    },
+    "Put CrossOver in the Applications folder, then come back here.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placez CrossOver dans le dossier Applications, puis revenez ici."
+          }
+        }
+      }
+    },
+    "Put back the version CrossOver came with": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remettre la version fournie avec CrossOver"
+          }
+        }
+      }
+    },
+    "Put this version in CrossOver": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre cette version dans CrossOver"
+          }
+        }
+      }
+    },
+    "Puts %@ back after a CrossOver update, because you chose it. Install the newest version to follow new ones again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remet %@ après une mise à jour de CrossOver, car vous l’avez choisie. Installez la plus récente pour suivre de nouveau les nouvelles versions."
+          }
+        }
+      }
+    },
+    "Quit CrossOver to install?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter CrossOver pour installer ?"
+          }
+        }
+      }
+    },
+    "Quit and Install": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter et installer"
+          }
+        }
+      }
+    },
+    "Read It First": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La lire d’abord"
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualiser"
+          }
+        }
+      }
+    },
+    "Replace It": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le remplacer"
+          }
+        }
+      }
+    },
+    "Restore": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rétablir"
+          }
+        }
+      }
+    },
+    "Restore CrossOver’s Own Version": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rétablir la version de CrossOver"
+          }
+        }
+      }
+    },
+    "Show Versions in Finder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les versions dans le Finder"
+          }
+        }
+      }
+    },
+    "Show in Finder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher dans le Finder"
+          }
+        }
+      }
+    },
+    "The Game Porting Toolkit comes with a license agreement from Apple. Read It First opens the disk image, which shows it. Your answer is kept for later versions.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Game Porting Toolkit est accompagné d’un contrat de licence d’Apple. « La lire d’abord » ouvre l’image disque, qui l’affiche. Votre réponse est gardée pour les versions suivantes."
+          }
+        }
+      }
+    },
+    "The old CrossOver GPTK script is still running": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ancien script CrossOver GPTK est encore actif"
+          }
+        }
+      }
+    },
+    "There’s no copy of CrossOver’s own D3DMetal to restore. Reinstall CrossOver to get it back.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune copie du D3DMetal de CrossOver à rétablir. Réinstallez CrossOver pour le retrouver."
+          }
+        }
+      }
+    },
+    "Turn on CrossOver GPTK in Privacy & Security > App Management, then install again. CrossOver wasn’t changed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez CrossOver GPTK dans Confidentialité et sécurité > Gestion des apps, puis relancez l’installation. CrossOver n’a pas été modifié."
+          }
+        }
+      }
+    },
+    "Turn on Downloads for CrossOver GPTK in Files & Folders so new versions are found. You can also drop a disk image on this window.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez Téléchargements pour CrossOver GPTK dans Fichiers et dossiers pour que les nouvelles versions soient trouvées. Vous pouvez aussi déposer une image disque sur cette fenêtre."
+          }
+        }
+      }
+    },
+    "Updates": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mises à jour"
+          }
+        }
+      }
+    },
+    "Versions": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versions"
+          }
+        }
+      }
+    },
+    "Versions folder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier des versions"
+          }
+        }
+      }
+    },
+    "You don’t have permission to change “%@”.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous n’avez pas l’autorisation de modifier « %@ »."
+          }
+        }
+      }
+    },
+    "macOS didn’t allow a change to CrossOver. Turn this app on in Privacy & Security > App Management, then try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS n’a pas autorisé la modification de CrossOver. Activez cette app dans Confidentialité et sécurité > Gestion des apps, puis réessayez."
+          }
+        }
+      }
+    },
+    "macOS didn’t allow the change to CrossOver": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS n’a pas autorisé la modification de CrossOver"
+          }
+        }
+      }
+    },
+    "macOS is blocking the Downloads folder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS bloque le dossier Téléchargements"
+          }
+        }
+      }
+    },
+    "macOS needs your permission to change CrossOver. Open CrossOver GPTK to finish.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS a besoin de votre autorisation pour modifier CrossOver. Ouvrez CrossOver GPTK pour terminer."
+          }
+        }
+      }
+    },
+    "“%@” couldn’t be opened. %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %1$@ » n’a pas pu être ouvert. %2$@"
+          }
+        }
+      }
+    },
+    "“%@” has no Game Porting Toolkit in it. Choose the “Evaluation environment for Windows games” disk image.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » ne contient pas de Game Porting Toolkit. Choisissez l’image disque « Evaluation environment for Windows games »."
+          }
+        }
+      }
+    },
+    "“%@” is damaged or isn’t signed by Apple, so it wasn’t used.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » est endommagé ou n’est pas signé par Apple : il n’a pas été utilisé."
+          }
+        }
+      }
+    },
+    "“%@” isn’t a complete copy of D3DMetal.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » n’est pas une copie complète de D3DMetal."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

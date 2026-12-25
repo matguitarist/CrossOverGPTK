@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Registered by the "Keep GPTK in CrossOver" switch with SMAppService.agent.
+     Every 15 minutes, and when CrossOver changes, looks for a new version and puts it in CrossOver.
+     Downloads isn't watched: launchd itself isn't allowed to look there. -->
+<plist version="1.0"><dict>
+<key>Label</key><string>com.mathieuares.crossovergptk.auto</string>
+<key>BundleProgram</key><string>Contents/MacOS/CrossOverGPTK</string>
+<key>ProgramArguments</key><array><string>Contents/MacOS/CrossOverGPTK</string><string>--auto</string></array>
+<key>RunAtLoad</key><true/>
+<key>StartInterval</key><integer>900</integer>
+<key>WatchPaths</key><array><string>/Applications/CrossOver.app/Contents/Info.plist</string></array>
+<key>ProcessType</key><string>Background</string>
+</dict></plist>
